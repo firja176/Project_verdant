@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumatra: The Lifeline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="preloader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 999999; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'Space Mono', monospace; transition: opacity 0.5s ease;">
+        <div style="text-align: left; width: 300px;">
+            <p style="color: var(--neon-green); margin-bottom: 5px;">> SYSTEM_BOOT_SEQUENCE...</p>
+            <p style="color: #666; font-size: 0.8rem;">LOADING ASSETS...</p>
+            <div style="width: 100%; height: 2px; background: #333; margin-top: 10px; position: relative;">
+                <div id="loaderBar" style="width: 0%; height: 100%; background: var(--neon-green);"></div>
+            </div>
+            <h1 id="loaderText" style="color: #fff; font-size: 4rem; margin-top: 10px; line-height: 1;">0%</h1>
+        </div>
+    </div>
+
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+    <div class="scroll-progress" id="progressBar"></div>
+
+    <nav>
+        <div class="logo">VERDANT</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="background.html">Origins</a>
+            <a href="map.html">Map</a>
+            <a href="impact.html">Impact</a>
+            <a href="solutions.html">Action</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="text-align: center; padding-top: 80px;">
+        <h1 style="margin-bottom: 10px;">HUTAN SUMATRA ADALAH <span style="color: var(--neon-green);">NYAWA.</span></h1>
+        <h2 id="typewriter" style="font-size: 1.8rem; color: #fff; font-weight: 300; margin-bottom: 40px; min-height: 1.8rem;"></h2>
+
+        <div class="reveal" style="border: 2px solid var(--neon-pink); padding: 30px; margin: 50px auto; background: #050505; max-width: 800px; position: relative;">
+            <div style="position: absolute; top:0; left:0; width: 100%; height: 4px; background: repeating-linear-gradient(90deg, var(--neon-pink), var(--neon-pink) 10px, transparent 10px, transparent 20px);"></div>
+            <p style="margin:0; font-size: 1rem; font-family: 'Space Mono'; letter-spacing: 1px; color: var(--neon-pink);">KECEPATAN KERUSAKAN SAAT INI</p>
+            <div style="display: flex; align-items: baseline; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                 <h2 style="font-size: clamp(5rem, 10vw, 8rem); margin: 0; color: #fff; line-height: 1;">
+                    ~<span id="counter-num" data-target="15">0</span>
+                 </h2>
+                <span style="font-size: clamp(1.5rem, 4vw, 2.5rem); font-family: 'Space Mono'; color: var(--text); font-weight: bold;">Hektar / Jam*</span>
+            </div>
+             <p style="margin-top: 15px; font-size: 0.8rem; color: #888; font-family: 'Space Mono';">(*Estimasi rata-rata. Setara dengan kehilangan ~25 lapangan sepak bola setiap jamnya.)</p>
+        </div>
+
+        <div class="reveal" style="margin: 80px 0;">
+            <h3 style="margin-bottom: 30px; color: var(--neon-blue); font-family: 'Space Mono';">// PILAR FONDASI WEBSITE //</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                <div class="sdg-box" style="border-color: #D4A029;"><span class="sdg-icon">🥣</span><strong style="color: #D4A029;">SDG 2</strong><br><small>Tanpa Kelaparan</small></div>
+                <div class="sdg-box" style="border-color: #26BDE2;"><span class="sdg-icon">💧</span><strong style="color: #26BDE2;">SDG 6</strong><br><small>Air Bersih</small></div>
+                <div class="sdg-box" style="border-color: #BF8B2E;"><span class="sdg-icon">🔄</span><strong style="color: #BF8B2E;">SDG 12</strong><br><small>Konsumsi Jawab</small></div>
+                <div class="sdg-box" style="border-color: #56C02B;"><span class="sdg-icon">🌳</span><strong style="color: #56C02B;">SDG 15</strong><br><small>Ekosistem Darat</small></div>
+                <div class="sdg-box" style="border-color: #00689D;"><span class="sdg-icon">⚖️</span><strong style="color: #00689D;">SDG 16</strong><br><small>Perdamaian & Keadilan</small></div>
+            </div>
+        </div>
+
+        <div class="reveal" style="margin: 100px 0; border-top: 1px dashed #333; padding-top: 50px; text-align: left;">
+            <h2 style="color: var(--neon-green);">VISUALISASI DATA: KRONOLOGI KERUSAKAN</h2>
+            <div class="comparison-grid">
+                <div class="image-slot">
+                    <div class="placeholder-image" style="border-color: var(--neon-green);"><img src="asset/hutan 1990.jpeg" alt="Peta Hutan 1990" class="fitted-image"></div>
+                    <h3 style="color: var(--neon-green);">TAHUN 1990</h3>
+                    <p style="font-size: 0.9rem;">Sumatra dikenal sebagai "Pulau Emas Hijau". Hutan hujan tropis mendominasi sebagian besar wilayah dataran rendah hingga pegunungan.</p>
+                </div>
+                <div class="image-slot">
+                    <div class="placeholder-image" style="border-color: var(--neon-pink);"><img src="asset/hutan 2024.jpg" alt="Peta Hutan 2024" class="fitted-image"></div>
+                    <h3 style="color: var(--neon-pink);">TAHUN 2024</h3>
+                    <p style="font-size: 0.9rem;">Hutan dataran rendah hampir punah, digantikan oleh monokultur (sawit/akasia). Hutan tersisa hanya di area pegunungan terjal yang sulit diakses.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reveal" style="text-align: center; margin: 80px 0;">
+            <a href="background.html" class="btn" style="font-size: 1.2rem;">TELUSURI AKAR MASALAH &rarr;</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <p>Dibuat oleh <span class="creator">VERDANT</span></p>
+            <p>Mahasiswa <a href="https://itpln.ac.id/" target="_blank" class="campus-link">itpln.ac.id</a></p>
+            <br>
+            <p style="font-size: 0.7rem; opacity: 0.5;">&copy; 2026 Save Sumatra Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

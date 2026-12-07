@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crisis Map: Reality Check</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VERDANT</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="background.html">Origins</a>
+            <a href="map.html" class="active">Map</a>
+            <a href="impact.html">Impact</a>
+            <a href="solutions.html">Action</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <h2 style="color: var(--neon-blue);">02. REALITY CHECK</h2>
+        <h1>PETA KRISIS MANUSIA</h1>
+        <p style="max-width: 700px;">Di balik hijaunya sawit, ada desa-desa yang kelaparan (SDG 2). Gunakan kontrol di bawah untuk melihat korelasi deforestasi dengan kemiskinan.</p>
+
+        <div class="dashboard-grid">
+            
+            <div>
+                <div class="controls">
+                    <button class="mode-btn active" onclick="setMode('poverty')">DATA: KEMISKINAN</button>
+                    <button class="mode-btn" onclick="setMode('stunting')">DATA: STUNTING (GIZI)</button>
+                </div>
+
+                <div class="map-wrapper">
+                    <div class="map-bg-grid"></div>
+                    
+                    <svg viewBox="0 0 300 400">
+                        <path id="ACEH" d="M80,10 L120,20 L110,60 L70,50 Z" class="province-path" onmouseover="hoverProv('ACEH')"></path>
+                        <path id="SUMUT" d="M70,50 L110,60 L130,100 L90,110 Z" class="province-path" onmouseover="hoverProv('SUMUT')"></path>
+                        <path id="RIAU" d="M90,110 L130,100 L160,150 L120,160 Z" class="province-path" onmouseover="hoverProv('RIAU')"></path>
+                        <path id="SUMBAR" d="M90,110 L120,160 L100,200 L70,140 Z" class="province-path" onmouseover="hoverProv('SUMBAR')"></path>
+                        <path id="JAMBI" d="M120,160 L160,150 L180,200 L140,210 Z" class="province-path" onmouseover="hoverProv('JAMBI')"></path>
+                        <path id="BENGKULU" d="M100,200 L140,210 L160,260 L120,250 Z" class="province-path" onmouseover="hoverProv('BENGKULU')"></path>
+                        <path id="SUMSEL" d="M140,210 L180,200 L210,250 L160,260 Z" class="province-path" onmouseover="hoverProv('SUMSEL')"></path>
+                        <path id="LAMPUNG" d="M160,260 L210,250 L220,300 L180,310 Z" class="province-path" onmouseover="hoverProv('LAMPUNG')"></path>
+                    </svg>
+
+                    <div style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.8); padding: 10px; font-size: 0.7rem; font-family: 'Space Mono';">
+                        <span style="color: #ff2a00;">■</span> TINGGI (BAHAYA)<br>
+                        <span style="color: #ffff00;">■</span> SEDANG<br>
+                        <span style="color: #00ff00;">■</span> RENDAH
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-terminal">
+                <div>
+                    <h3 style="color: #666; font-size: 0.9rem;">SELECTED_REGION:</h3>
+                    <h1 id="disp-name" style="font-size: 3rem; line-height: 1; margin: 10px 0; color: var(--neon-blue);">HOVER MAP</h1>
+                    
+                    <div style="margin-top: 30px;">
+                        <p id="disp-label" style="margin-bottom: 5px; font-family: 'Space Mono';">MENUNGGU INPUT...</p>
+                        <h2 id="disp-value" style="font-size: 4rem; color: #fff;">--%</h2>
+                        
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-bg">
+                                <div id="disp-bar" class="stat-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <p id="disp-desc" style="font-size: 0.9rem; color: #aaa; margin-top: 20px; border-left: 2px solid var(--neon-green); padding-left: 10px;">
+                            Arahkan kursor ke area peta untuk melihat detail data SDG 2 (Pangan & Gizi) per provinsi.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <small>STATUS KETAHANAN PANGAN:</small><br>
+                    <strong id="disp-status" style="color: var(--neon-pink); font-size: 1.2rem;">UNKNOWN</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="inequality-section">
+            <h2 style="color: #fff;">KETIMPANGAN LAHAN <span style="font-size: 1rem; color: #666;">// AGRARIAN GAP</span></h2>
+            <div style="display: flex; gap: 30px; flex-wrap: wrap; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <p>Warga lokal kehilangan tanah leluhur, sementara korporasi menguasai jutaan hektar. Tanpa tanah = Tanpa Pangan.</p>
+                    <ul style="margin-top: 15px; list-style: none; font-family: 'Space Mono'; color: var(--neon-green);">
+                        <li style="margin-bottom: 10px;">> 1% Korporasi menguasai 59% Lahan.</li>
+                        <li style="margin-bottom: 10px;">> Petani gurem rata-rata hanya punya 0.3 Ha.</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; background: #111; padding: 20px; border: 1px solid #333;">
+                    <small>KEPEMILIKAN LAHAN DI SUMATRA</small>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Korporasi (Sawit/HTI)</span>
+                            <span>60%</span>
+                        </div>
+                        <div style="width: 100%; height: 20px; background: #333;">
+                            <div style="width: 60%; height: 100%; background: var(--neon-pink);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Masyarakat Kecil</span>
+                            <span>40%</span>
+                        </div>
+                        <div style="width: 100%; height: 20px; background: #333;">
+                            <div style="width: 40%; height: 100%; background: var(--neon-blue);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+        <div style="text-align: center;">
+            <a href="impact.html" class="btn">LANJUT: DAMPAK LINGKUNGAN &rarr;</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <p>Dibuat oleh <span class="creator">VERDANT</span></p>
+            <p>Mahasiswa <a href="https://itpln.ac.id/" target="_blank" class="campus-link">itpln.ac.id</a></p>
+            <br>
+            <p style="font-size: 0.7rem; opacity: 0.5;">&copy; 2026 Save Sumatra Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+       <script src="script.js"></script>.
+
+</body>
+</html>
